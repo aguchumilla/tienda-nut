@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "nombre": "Almendras",
+    "precio": 7000,
+    "categoria": "frutos-secos",
+    "stock": 15,
+    "descripcion": "Almendras seleccionadas de primera calidad, tostadas y sin sal.",
+    "imagen": "https://placehold.co/300x200?text=Almendras"
+  },
+  {
+    "id": 2,
+    "nombre": "Nueces",
+    "precio": 6000,
+    "categoria": "frutos-secos",
+    "stock": 14,
+    "descripcion": "Nueces con cascara",
+    "imagen": "https://placehold.co/300x200?text=Nueces"
+  },
+  {
+    "id": 3,
+    "nombre": "Castañas",
+    "precio": 5000,
+    "categoria": "frutos-secos",
+    "stock": 13,
+    "descripcion": "Castañas de caju.",
+    "imagen": "https://placehold.co/300x200?text=CastañasCaju"
+  },
+  {
+    "id": 4,
+    "nombre": "Pasas de uva",
+    "precio": 3000,
+    "categoria": "frutos-secos",
+    "stock": 12,
+    "descripcion": "Pasas listas para consumir.",
+    "imagen": "https://placehold.co/300x200?text=PasasDeUva"
+  },
+  {
+    "id": 5,
+    "nombre": "Barras de cereal",
+    "precio": 2000,
+    "categoria": "envasados",
+    "stock": 100,
+    "descripcion": "Barras de cereal y yogur elaboracion propia.",
+    "imagen": "https://placehold.co/300x200?text=BarraDeCereal"
+  },
+  {
+    "id": 6,
+    "nombre": "Proteina en polvo",
+    "precio": 30000,
+    "categoria": "suplementos",
+    "stock": 150,
+    "descripcion": "1 kg de suplemento proteina vegetal.",
+    "imagen": "https://placehold.co/300x200?text=Proteina"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "nombre": "Ramses",
+    "rol": "Fundador & encargado de tienda fisica",
+    "bio": "Emprendedor."
+  },
+  {
+    "id": 2,
+    "nombre": "Agustin",
+    "rol": "Desarrollador",
+    "bio": "Encargado de tienda web."
+  },  
+  {
+    "id": 3,
+    "nombre": "Cecilia",
+    "rol": "Tester",
+    "bio": "Verifica que todo vaya bien."
+  }
+]
