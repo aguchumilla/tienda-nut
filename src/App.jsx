@@ -8,16 +8,15 @@ import CarritoPagina from './pages/CarritoPagina';
 
 function App() {
   return (
-      <Layout>
-        <Routes>
-          <Route path="/" element={<Inicio/>}/>
-          <Route path="/productos" element={<ProductoPagina/>}/>
-          <Route path="/producto/:id" element={<DetallePagina/>}/>
-          <Route path="/carrito" element={<CarritoPagina/>}/>
-
-        </Routes>
-      </Layout>  
-  )
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Inicio />} />
+        <Route path="/productos" element={<ProductoPagina />} />
+        <Route path="/producto/:id" element={<DetallePagina />} />
+        <Route path="/carrito" element={<CarritoPagina />} />
+      </Route>
+    </Routes>
+  );
 }
 
 export default App;

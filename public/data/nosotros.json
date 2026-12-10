@@ -3,18 +3,21 @@
     "id": 1,
     "nombre": "Ramses",
     "rol": "Fundador & encargado de tienda fisica",
-    "bio": "Emprendedor."
+    "bio": "Emprendedor.",
+    "imagen": "https://placehold.co/120x120?text=RamsesFoto"
   },
   {
     "id": 2,
     "nombre": "Agustin",
     "rol": "Desarrollador",
-    "bio": "Encargado de tienda web."
+    "bio": "Encargado de tienda web.",
+    "imagen": "https://placehold.co/120x120?text=FotoAgustin"
   },  
   {
     "id": 3,
     "nombre": "Cecilia",
     "rol": "Tester",
-    "bio": "Verifica que todo vaya bien."
+    "bio": "Verifica que todo vaya bien.",
+    "imagen": "https://placehold.co/120x120?text=FotoCecilia" 
   }
 ]

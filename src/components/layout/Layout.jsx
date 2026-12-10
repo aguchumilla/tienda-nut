@@ -1,12 +1,15 @@
 import Footer from "./Footer";
 import Header from "./Header";
+import { Outlet } from "react-router-dom";
 
-function Layout({children}) {
-    return(
+function Layout() {
+    return (
         <div>
-            <Header/>
-               <main>{children}</main>
-            <Footer/>
+            <Header />
+            <main>
+                <Outlet />
+            </main>
+            <Footer />
         </div>
     );
 }
