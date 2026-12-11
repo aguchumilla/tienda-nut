@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { useCart } from '../context/CartContext';
+import { useCart } from '../context/useCart.js';
+import { doc, getDoc } from "firebase/firestore";
+import { db } from "../firebase/config";
+import { Helmet } from "react-helmet";
+import { toast } from "react-toastify";
 
 function DetallePagina() {
   //saque el id de la URL
@@ -13,51 +17,99 @@ function DetallePagina() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetch('/data/productos.json')
-      .then((res) => {
-        if (!res.ok) throw new Error('Error al cargar productos');
-        return res.json();
-      })
-      .then((data) => { 
-        //busco el producto en el json  
-        const encontrado = data.find((p) => p.id === parseInt(id));
-        if (encontrado) {
-          setProducto(encontrado);//si lo encuentra lo marca como tal si no error
+    const cargarProducto = async () => {
+      setCargando(true);
+      setError(null);
+      setProducto(null);
+
+      try {
+        const referencia = doc(db, "Productos nacionales", id);
+        const respuesta = await getDoc(referencia);
+
+        if (respuesta.exists()) {
+          setProducto({ ...respuesta.data(), id: respuesta.id });
         } else {
-          setError('Producto no encontrado');
+          setError("Producto no encontrado");
         }
-      })
-      .catch((err) => {
+      } catch (err) {
         setError(err.message);
-      })
-      .finally(() => {
+      } finally {
         setCargando(false);
-      });
-  }, [id]); // Se vuelve a ejecutar siempre que cambie el id en la URL
+      }
+    };
+
+    cargarProducto();
+  }, [id]);
 
   if (cargando) return <p style={{ padding: '2rem' }}>Cargando detalle...</p>;
   if (error) return <p style={{ padding: '2rem', color: 'red' }}>{error}</p>;
   if (!producto) return null;
 
   return (
-    <section style={{ padding: '2rem', maxWidth: '600px', margin: '0 auto' }}>
-      <Link to="/productos" style={{ display: 'inline-block', marginBottom: '1rem', color: '#2e7d32' }}>
+    <section style={{ padding: "2rem", maxWidth: "600px", margin: "0 auto" }}>
+      <Helmet>
+        <title>{producto.nombre} | Nut</title>
+        <meta
+          name="description"
+          content={`${producto.descripcion} Compralo en Tienda Nut.`}
+        />
+      </Helmet>
+      <Link
+        to="/productos"
+        style={{
+          display: "inline-block",
+          marginBottom: "1rem",
+          color: "#2e7d32",
+        }}
+      >
         Volver al catálogo
       </Link>
-      
-      <div style={{ border: '1px solid #eee', borderRadius: '8px', padding: '20px', textAlign: 'center' }}>
-        <img 
-          src={producto.imagen} 
-          alt={producto.nombre} 
-          style={{ width: '100%', maxHeight: '300px', objectFit: 'cover', borderRadius: '8px' }} 
+
+      <div
+        style={{
+          border: "1px solid #eee",
+          borderRadius: "8px",
+          padding: "20px",
+          textAlign: "center",
+        }}
+      >
+        <img
+          src={producto.imagen}
+          alt={producto.nombre}
+          style={{
+            width: "100%",
+            maxHeight: "300px",
+            objectFit: "cover",
+            borderRadius: "8px",
+          }}
         />
         <h2>{producto.nombre}</h2>
-        <p style={{ color: '#666', fontStyle: 'italic' }}>{producto.descripcion}</p>
-        <p style={{ fontSize: '1.5rem', fontWeight: 'bold' }}>${producto.precio}</p>
-        <p style={{ color: '#888' }}>Stock disponible: {producto.stock} unidades</p>
-        
-        <button onClick={() => addToCart(producto, 1)} style={{ padding: '10px 20px', background: '#2e7d32', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '1rem' }}>
-            Agregar al Carrito
+        <p style={{ color: "#666", fontStyle: "italic" }}>
+          {producto.descripcion}
+        </p>
+        <p style={{ fontSize: "1.5rem", fontWeight: "bold" }}>
+          ${producto.precio}
+        </p>
+        <p style={{ color: "#888" }}>
+          Stock disponible: {producto.stock} unidades
+        </p>
+
+        <button
+          onClick={() => {
+            addToCart(producto, 1);
+            toast.success(`${producto.nombre} agregado al carrito`);
+          }}
+          style={{
+            padding: "10px 20px",
+            background: "#2e7d32",
+            color: "white",
+            border: "none",
+            borderRadius: "4px",
+            cursor: "pointer",
+            fontSize: "1rem",
+          }}
+        >
+          Agregar al Carrito
         </button>
       </div>
     </section>
